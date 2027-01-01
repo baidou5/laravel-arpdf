@@ -33,6 +33,10 @@ Arabic-first PDF generation for Laravel, rebuilt from scratch on top of **mPDF**
 - Snapshot testing workflow for PDF regression checks
 - PDF render cache for repeated documents
 
+## Compatibility
+
+Laravel 8–13. Laravel 13 requires PHP 8.3 or later. Use Composer to select compatible dependencies for your PHP and Laravel versions.
+
 ## Installation
 
 ```bash

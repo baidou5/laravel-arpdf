@@ -2,6 +2,12 @@
 
 All notable changes to `baidouabdellah/laravel-arpdf` are documented in this file.
 
+## [3.1.0]
+
+- Support Laravel 13 alongside Laravel 8–12.
+- Add Testbench 11 and PHPUnit 12 support and exercise the real mPDF engine with Arabic and French contracts.
+- Let Composer infer the package version from Git tags.
+
 ## [3.0.0] - 2026-03-06
 
 ### Added

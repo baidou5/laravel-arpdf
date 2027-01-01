@@ -17,6 +17,19 @@ class ArPDFIntegrationTest extends TestCase
         $this->assertNotSame($first, $second);
     }
 
+    public function testRealEngineRendersArabicAndFrenchContracts(): void
+    {
+        foreach (['rtl' => 'عقد كراء سيارة', 'ltr' => 'Contrat de location de véhicule'] as $dir => $title) {
+            $bytes = $this->app->make(ArPDF::class)
+                ->direction($dir)
+                ->loadHTML("<h1 dir='$dir'>$title</h1><p>N° 123</p>")
+                ->output('contract.pdf', 'string');
+
+            $this->assertStringStartsWith('%PDF-', $bytes);
+            $this->assertStringEndsWith('%%EOF', rtrim($bytes));
+        }
+    }
+
     public function testDownloadReturnsPdfResponseWithAttachmentDisposition(): void
     {
         $this->app->bind(PdfEngine::class, fn () => new IntegrationFakeEngine());
